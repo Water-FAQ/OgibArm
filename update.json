@@ -1,16 +1,16 @@
 {
   "version": "1.1.1",
-  "build": 1,
+  "build": 2,
   "url": "https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.1/OgibArm_1.1.1.zip",
   "download_url": "https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.1/OgibArm_1.1.1.zip",
   "release_url": "https://github.com/Water-FAQ/OgibArm/releases/tag/v1.1.1",
   "file_name": "OgibArm_1.1.1.zip",
-  "sha256": "059e0052dc7d7aa44c2bd3c1ec562aa17a7b1dcd63abaf3a678ac82b95e8645b",
-  "size": 101313093,
+  "sha256": "277386c0b1ed80c427334efacdbc198df44e455b3b8bd881d32b7705fd6f8ded",
+  "size": 101313832,
   "published_at": "2026-12-26",
   "notes": [
-    "В справке объединены инструкции по быстрому старту, огнестойкости, ходу и результатам обработки.",
-    "В разделе «Конфигурации и задания» можно узнать, как заменить пропавший DXF.",
-    "Выровнено выделение пунктов оглавления, когда полоса прокрутки скрыта."
+    "Исправленная сборка OgibArm 1.1.1. F1 и кнопка справки теперь открывают раздел «О программе».",
+    "Ссылка WaterFAQ в главном окне ведет в профиль разработчика на GitHub.",
+    "При обращении по электронной почте из справки тема письма заполняется автоматически."
   ]
 }
