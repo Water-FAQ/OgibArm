@@ -1,180 +1,130 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="OgibArm — бесплатная программа для формирования огибающих армирования по DXF из ЛИРА-САПР.">
-  <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#181b20" media="(prefers-color-scheme: dark)">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="OgibArm — огибающие армирования из DXF">
-  <meta property="og:description" content="Объединение результатов ЛИРА-САПР по направлениям NX, NY, VX и VY с выпуском DXF и PNG.">
-  <meta property="og:url" content="https://water-faq.github.io/OgibArm/">
-  <meta property="og:image" content="https://water-faq.github.io/OgibArm/assets/images/window-light.png">
-  <link rel="icon" type="image/png" href="assets/images/icon.png">
-  <link rel="apple-touch-icon" href="assets/images/icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
-  <title>OgibArm — огибающие армирования из DXF</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://water-faq.github.io/OgibArm/">
+<meta name="description" content="OgibArm формирует огибающие армирования плит и стен по результатам ЛИРА-САПР. Примеры обработки и бесплатная портативная версия для Windows.">
+<script src="theme.js"></script>
+<title>OgibArm · Огибающие армирования плит и стен</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="design.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap top">
-      <a class="logo" href="index.html" aria-label="OgibArm — главная">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/images/logo-dark.png">
-          <img src="assets/images/logo-light.png" alt="OgibArm" width="2048" height="507">
-        </picture>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation">
-        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <nav id="site-navigation" class="nav" aria-label="Основная навигация">
-        <a href="index.html" aria-current="page">Главная</a>
-        <a href="#features">Возможности</a>
-        <a href="#start">Начало работы</a>
-        <a href="faq.html">FAQ</a>
-        <a href="changelog.html">Версии</a>
-        <a href="terms.html">Условия</a>
-      </nav>
-    </div>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M17.8 17.8 20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="win" viewBox="0 0 20 20"><path d="M0 0h9v9H0zm11 0h9v9h-9zM0 11h9v9H0zm11 0h9v9h-9z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
 
-  <main>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <div class="eyebrow">Бесплатно · Windows 10 и новее</div>
-        <h1>Огибающие армирования из нескольких DXF</h1>
-        <p class="lead">OgibArm объединяет результаты ЛИРА-САПР по направлениям <code>NX</code>, <code>NY</code>, <code>VX</code> и <code>VY</code>, выбирает максимальное требуемое армирование и формирует готовые огибающие для дальнейшей работы в CAD.</p>
-        <div class="hero-actions">
-          <div class="download-group">
-            <a id="download" class="button" href="https://github.com/Water-FAQ/OgibArm/releases/latest/download/OgibArm_1.0.1.zip">Скачать OgibArm</a>
-            <p id="version" class="meta">Последняя версия: v1.0.1</p>
-          </div>
-          <a class="button secondary virustotal-button" href="https://www.virustotal.com/gui/file/72dc080bedf20c3a67c1513842520b4a98a72514d9efdf43bf440155c34f4171" target="_blank" rel="noopener noreferrer">VirusTotal</a>
-          <a class="button secondary" href="changelog.html">Все версии</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/images/window-dark.png">
-          <img src="assets/images/window-light.png" alt="Главное окно OgibArm" width="1060" height="915">
-        </picture>
-      </div>
-    </section>
+<div class="shell">
+<header>
+<div class="identity"><img src="logo-dark.webp" alt="OgibArm" class="brand" width="2048" height="507"><h1>Огибающие армирования плит и стен по результатам ЛИРА-САПР</h1></div>
+<nav><button data-page="help">Помощь</button><button data-page="release">Версии</button><button id="theme" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><use href="#sun"/></svg></button></nav>
+<a id="download" aria-describedby="package" class="download" href="https://github.com/Water-FAQ/OgibArm/releases/latest/download/OgibArm.zip"><svg viewBox="0 0 24 24"><use href="#win"/></svg>Скачать OgibArm 1.1.1</a><span id="package">Windows 10 / 11 x64 <span>ZIP · 96,6 МБ</span></span>
+</header>
+<main>
+<div class="art">
+<div class="controls">
+<div id="modes" role="group" aria-label="Учебный пример"><button id="slab">Плиты</button><button id="wall">Стены</button><button id="ui">Интерфейс</button></div>
+<div id="dirs" role="group" aria-label="Направление армирования"></div></div>
+<div class="sheet">
+<button hidden id="screen" title="Увеличить снимок"><img id="shot" alt=""></button><canvas id="drawing" tabindex="0" aria-label="Чертеж огибающей. Выберите элемент мышью или клавишами со стрелками."></canvas>
+<div id="cursor" hidden></div><span id="status">Загружаю чертеж…</span>
+</div>
+<div id="showScreen" hidden><button id="bigger">Увеличить снимок</button></div><div class="strip"><div class="zoom"><button id="minus" title="Уменьшить" aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button id="fit" title="Показать целиком">100%</button><button id="plus" title="Увеличить" aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="rotate" title="Повернуть вид стен" aria-label="Повернуть вид стен"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7l3 3m0-6v6h-6"/></svg></button></div>
+<span id="count"></span><button id="legend" data-page="palette"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>Шкала</button></div>
+</div>
+<aside>
+<div id="eyebrow">Пример из OgibArm</div>
+<h2 id="direction"></h2>
+<p id="hint">Выберите КЭ на чертеже. </p>
+<div id="fileviews" role="group" aria-label="Выбор чертежа"></div>
+<div id="guide" hidden></div><div id="details"><button data-page="algorithm">Как читать пример</button><a download id="zip">DXF и шкала</a></div>
+</aside>
+</main>
+<footer><div><a href="mailto:waterfaq@ya.ru">WaterFAQ</a><a href="https://github.com/Water-FAQ/OgibArm" target="_blank" rel="noopener">GitHub</a><button data-page="terms">Условия</button></div><span>Бесплатно · Без установки</span></footer>
+</div>
+<dialog id="detail" aria-labelledby="headline"><div class="d-head"><h2 id="headline"></h2><button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button></div>
+<article id="pages">
 
-    <section id="features" class="wrap section">
-      <div class="section-heading">
-        <h2>От набора файлов до готовой огибающей</h2>
-        <p>Параметры обработки собраны в одном окне, а исходные файлы остаются без изменений.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="card"><h3>Четыре направления</h3><p>Отдельное объединение файлов для нижнего и верхнего армирования по осям X и Y.</p></article>
-        <article class="card"><h3>Типы DXF R12 и R2007</h3><p>Работа с выгрузками ЛИРА-САПР 2021 и 2024 и автоматическое распознавание типа DXF.</p></article>
-        <article class="card"><h3>Гибкая геометрия</h3><p>Полилинии, штриховки, объекты 3DFACE, исходная КЭ-сетка или заданная условная сетка.</p></article>
-        <article class="card"><h3>Шкалы армирования</h3><p>Общая или раздельные шкалы, собственные ступени и загрузка файлов <code>.shk</code>.</p></article>
-        <article class="card"><h3>DXF и PNG</h3><p>Готовые чертежи и изображения до 8192 пикселей с белым или прозрачным фоном.</p></article>
-        <article class="card"><h3>Контроль процесса</h3><p>Предварительные проверки, журнал этапов, предупреждения и безопасная остановка обработки.</p></article>
-      </div>
-    </section>
-
-    <section class="wrap section result-showcase" aria-labelledby="result-showcase-title">
-      <div class="section-heading">
-        <h2 id="result-showcase-title">Результаты обработки</h2>
-        <p>Отдельная огибающая для каждого загруженного и назначенного направления.</p>
-      </div>
-      <div class="carousel" data-carousel aria-roledescription="карусель">
-        <div class="carousel-viewport">
-          <figure class="carousel-slide is-active" data-carousel-slide><img src="assets/images/result-nx.png" alt="Огибающая нижнего армирования по X" width="2048" height="989"><figcaption><strong>NX</strong> · Нижняя по X</figcaption></figure>
-          <figure class="carousel-slide" data-carousel-slide><img src="assets/images/result-ny.png" alt="Огибающая нижнего армирования по Y" width="2048" height="989"><figcaption><strong>NY</strong> · Нижняя по Y</figcaption></figure>
-          <figure class="carousel-slide" data-carousel-slide><img src="assets/images/result-vx.png" alt="Огибающая верхнего армирования по X" width="2048" height="989"><figcaption><strong>VX</strong> · Верхняя по X</figcaption></figure>
-          <figure class="carousel-slide" data-carousel-slide><img src="assets/images/result-vy.png" alt="Огибающая верхнего армирования по Y" width="2048" height="989"><figcaption><strong>VY</strong> · Верхняя по Y</figcaption></figure>
-        </div>
-        <button class="carousel-arrow previous" type="button" aria-label="Предыдущий результат" data-carousel-previous><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-        <button class="carousel-arrow next" type="button" aria-label="Следующий результат" data-carousel-next><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-        <div class="carousel-dots" aria-label="Выбор результата">
-          <button class="is-active" type="button" aria-label="Показать NX" aria-current="true" data-carousel-dot="0"></button>
-          <button type="button" aria-label="Показать NY" aria-current="false" data-carousel-dot="1"></button>
-          <button type="button" aria-label="Показать VX" aria-current="false" data-carousel-dot="2"></button>
-          <button type="button" aria-label="Показать VY" aria-current="false" data-carousel-dot="3"></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap direction-layout">
-        <div class="section-heading compact">
-          <h2>Каждое направление обрабатывается отдельно</h2>
-          <p>Программа создаёт только те результаты, для которых действительно загружены и назначены исходные файлы.</p>
-        </div>
-        <div class="direction-grid" aria-label="Обозначения направлений">
-          <div><strong>NX</strong><span>Нижняя по X</span></div>
-          <div><strong>NY</strong><span>Нижняя по Y</span></div>
-          <div><strong>VX</strong><span>Верхняя по X</span></div>
-          <div><strong>VY</strong><span>Верхняя по Y</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="start" class="wrap section">
-      <div class="section-heading">
-        <h2>Установка не требуется</h2>
-      </div>
-      <div class="start-grid">
-        <div class="card steps">
-          <div class="step"><strong>1</strong><span>Скачайте архив последней версии.</span></div>
-          <div class="step"><strong>2</strong><span>Распакуйте <code>OgibArm_1.0.1.zip</code> в удобную папку.</span></div>
-          <div class="step"><strong>3</strong><span>Запустите <code>OgibArm.exe</code>.</span></div>
-          <div class="step"><strong>4</strong><span>Добавьте DXF, настройте результат и нажмите «Сформировать огибающие».</span></div>
-        </div>
-        <aside class="card requirements">
-          <h3>Системные требования</h3>
-          <p>Windows 10 или Windows 11, 64-разрядная система.</p>
-          <h3>Можно начать с примера</h3>
-          <p>В настройках доступны отдельные тестовые наборы R12 и R2007. Они загружаются в главное окно без автоматического запуска обработки.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section id="privacy" class="wrap section slim">
-      <div class="privacy-card">
-        <div>
-          <h2>DXF остаются на вашем компьютере</h2>
-        </div>
-        <p>Исходные файлы и результаты не передаются разработчику. Интернет используется только для проверки наличия новой версии, если эта функция включена пользователем.</p>
-      </div>
-    </section>
-
-    <section class="wrap section">
-      <div class="section-heading">
-        <h2>Документация и поддержка</h2>
-      </div>
-      <div class="link-grid">
-        <a class="link-card" href="faq.html"><span>FAQ</span><strong>Ответы на частые вопросы</strong><small>Файлы, шкалы, типы DXF и решение проблем</small></a>
-        <a class="link-card" href="changelog.html"><span>Версии</span><strong>История изменений</strong><small>Актуальный выпуск и содержание обновлений</small></a>
-        <a class="link-card" href="terms.html"><span>Условия</span><strong>Правила использования</strong><small>Бесплатное распространение и ответственность</small></a>
-      </div>
-    </section>
-
-    <section id="feedback" class="wrap section feedback">
-      <div class="section-heading compact">
-        <h2>Нашли ошибку или есть предложение?</h2>
-        <p>Опишите исходные данные, ожидаемый результат и приложите журнал обработки, если это возможно.</p>
-      </div>
-      <div class="feedback-actions">
-        <a class="button" href="mailto:waterfaq@ya.ru">Написать по электронной почте</a>
-        <a class="button secondary" href="https://github.com/Water-FAQ/OgibArm/issues/new?template=bug_report.yml">Сообщить об ошибке на GitHub</a>
-        <a class="button secondary" href="https://github.com/Water-FAQ/OgibArm/issues/new?template=feature_request.yml">Предложить улучшение на GitHub</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <span>© 2026 WaterFAQ · OgibArm распространяется бесплатно</span>
-    <nav aria-label="Навигация в подвале"><a href="index.html">Главная</a><a href="faq.html">FAQ</a><a href="changelog.html">Версии</a><a href="terms.html">Условия</a><a href="mailto:waterfaq@ya.ru">waterfaq@ya.ru</a><a href="https://github.com/Water-FAQ/OgibArm">GitHub</a></nav>
-  </footer>
-  <button class="back-to-top" type="button" aria-label="Наверх" title="Наверх" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 7-7 7 7M12 4v16"/></svg></button>
-  <script src="assets/js/site.js?v=3"></script>
-</body>
-</html>
+<section id="palette" data-title="Шкала армирования"><p id="legendTitle"></p><div id="swatches"></div><p>Цвета и обозначения взяты из шкалы результата OgibArm. В архиве примера она сохранена в PNG вместе с чертежом DXF.</p></section>
+<section id="algorithm" data-title="Как читать пример">
+<p id="explain"></p>
+<p id="selectinfo">Выберите ячейку на чертеже. Две верхние строки покажут данные из файлов для одного направления. Нажмите на имя файла, чтобы увидеть его целиком. Нижняя строка вернет итоговую огибающую.</p>
+<p id="specific"></p>
+<p id="origin"></p><p>В архиве «DXF и шкала» находятся готовый чертеж выбранного направления и его шкала в PNG.</p>
+</section>
+<section id="help" data-title="Помощь">
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-launch" aria-expanded="true" aria-controls="faq-launch-body">Как запустить OgibArm?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-launch" id="faq-launch-body"><div><p>Распакуйте ZIP в папку, где разрешена запись, и запустите OgibArm.exe. Нужна 64-разрядная Windows 10 или 11. Установка и регистрация не требуются.</p></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-start" aria-expanded="false" aria-controls="faq-start-body">Как попробовать программу без своего проекта?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-start" id="faq-start-body" inert><div><p>Сначала сохраните текущую конфигурацию и запишите пути к рабочим DXF. Загрузка теста заменит списки файлов, шкалы и параметры выбранного режима.</p><p>Откройте «Настройки», затем «Шкалы и тест». В группе «Плиты» выберите R12, чтобы повторить пример с сайта. Проверьте типы и нажмите «Сформировать огибающие».</p><p>Для стен в программе есть отдельные тесты со сгенерированными значениями. На сайте показан другой учебный фрагмент.</p></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-files" aria-expanded="false" aria-controls="faq-files-body">Какие файлы нужны для обработки?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-files" id="faq-files-body" inert><div><p>Выгрузите мозаики армирования из ЛИРА-САПР в DXF R12 или R2007. В R12 программа читает ступени шкалы, в R2007 использует значения площади армирования по элементам.</p><p>Проверьте столбец «Тип». У плит NX и NY обозначают нижнее армирование по X и Y, VX и VY обозначают верхнее. У стен «Верт» и «Гор» задают вертикальное и горизонтальное направления.</p></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-combine" aria-expanded="false" aria-controls="faq-combine-body">Можно ли объединить несколько файлов?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-combine" id="faq-combine-body" inert><div><p>Да. Назначьте им один тип. На совпадающих КЭ программа выберет максимум. Если элемент есть только в одном файле, его значение сохранится. Каждое направление попадет в свой чертеж.</p></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-fire" aria-expanded="false" aria-controls="faq-fire-body">Как учесть огнестойкость?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-fire" id="faq-fire-body" inert><div><p>Включите «Учитывать огнестойкость» и добавьте файлы на вкладке «Огнестойкость». Можно использовать ступени исходной мозаики или таблицу порогов. Для таблицы нужны огневые файлы R2007. В плитах используют Mx и My, в стенах Ny для вертикального армирования.</p></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-output" aria-expanded="false" aria-controls="faq-output-body">Где найти результат и что будет с исходниками?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-output" id="faq-output-body" inert><div><p>После обработки нажмите «Открыть последние результаты». Чертежи лежат в папке «Огибающие DXF». Программа работает локально и оставляет исходные файлы без изменений.</p></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-checks" aria-expanded="false" aria-controls="faq-checks-body">Что проверить, если обработка не началась?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-checks" id="faq-checks-body" inert><div><p>Убедитесь, что все файлы доступны и каждому назначен тип. Сверьте шкалу R12 с исходной мозаикой. Конкретная причина указана в сообщении проверки и журнале. Примеры есть в разделе справки «Ошибки и предупреждения».</p></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="faq-update" aria-expanded="false" aria-controls="faq-update-body">Как обновить портативную версию?</button>
+<div class="accordion-panel" role="region" aria-labelledby="faq-update" id="faq-update-body" inert><div><p>Нажмите номер версии внизу главного окна, затем «Проверить сейчас». Сохраните работу и подтвердите обновление. Для замены EXE нужен доступ на запись в папку программы.</p></div></div></div>
+<div class="links"><a href="https://github.com/Water-FAQ/OgibArm/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Сообщить об ошибке</a><a href="mailto:waterfaq@ya.ru">waterfaq@ya.ru</a></div>
+</section>
+<section id="release" data-title="История версий">
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="v111" aria-expanded="true" aria-controls="v111-body"><b>1.1.1</b><span>Навигация по справке</span><time>26 декабря 2026</time></button>
+<div class="accordion-panel" role="region" aria-labelledby="v111" id="v111-body"><div>
+<ul><li>В оглавлении теперь 13 разделов вместо 20. Инструкции для плит и стен собраны в «Быстром старте», а все методы огнестойкости доступны в одном разделе.</li>
+<li>Ход обработки и результаты объединены. Как заменить пропавший DXF, можно узнать в разделе «Конфигурации и задания».</li>
+<li>Поиск открывает нужную статью напрямую. Когда прокрутка не требуется, выделение в оглавлении имеет одинаковые отступы с обеих сторон.</li></ul>
+<div class="links"><a href="https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.1/OgibArm_1.1.1.zip">Скачать 1.1.1</a><a href="https://github.com/Water-FAQ/OgibArm/releases/tag/v1.1.1" target="_blank" rel="noopener">Выпуск на GitHub</a></div></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="v110" aria-expanded="false" aria-controls="v110-body"><b>1.1.0</b><span>Плиты, стены и огнестойкость</span><time>25 декабря 2026</time></button>
+<div class="accordion-panel" role="region" aria-labelledby="v110" id="v110-body" inert><div>
+<ul><li>Появился режим «Стены» с отдельными шкалами вертикального и горизонтального армирования.</li>
+<li>Для плит и стен добавлен учет огнестойкости по ступеням и таблицам порогов.</li>
+<li>Расширены возможности редактирования шкал, настройки конфигураций и сохранения заданий.</li>
+<li>Улучшены обработка и предварительная проверка исходных DXF.</li>
+<li>Переработаны интерфейс и справка. Добавлены пошаговые инструкции, новые иллюстрации и тестовые наборы.</li>
+<li>Исправлены ошибки и повышена стабильность работы.</li></ul>
+<div class="links"><a href="https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.0/OgibArm_1.1.0.zip">Скачать 1.1.0</a><a href="https://github.com/Water-FAQ/OgibArm/releases/tag/v1.1.0" target="_blank" rel="noopener">Выпуск на GitHub</a></div></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="v101" aria-expanded="false" aria-controls="v101-body"><b>1.0.1</b><span>Тестовые наборы и обновления</span><time>14 сентября 2026</time></button>
+<div class="accordion-panel" role="region" aria-labelledby="v101" id="v101-body" inert><div>
+<ul><li>Исправлена загрузка тестов и отображение русских имен файлов. Комплект R12 содержит восемь DXF, R2007 содержит четыре. Подходящая шкала выбирается автоматически.</li>
+<li>Фон PNG по умолчанию стал прозрачным.</li>
+<li>Добавлена проверка обновлений при запуске и раз в сутки. Уведомление показывает изменения и позволяет отложить или пропустить выпуск.</li>
+<li>Добавлено отображение хода загрузки. Исправлена работа постоянной ссылки и убрано консольное окно после обновления. Настройки и результаты в OgibArm_Work сохраняются.</li>
+<li>При повторном запуске на передний план выводится открытое окно. Дополнена справка.</li></ul>
+<div class="links"><a href="https://github.com/Water-FAQ/OgibArm/releases/tag/v1.0.1" target="_blank" rel="noopener">Выпуск 1.0.1 на GitHub</a></div></div></div></div>
+<div class="accordion-item">
+<button type="button" class="accordion-toggle" id="v100" aria-expanded="false" aria-controls="v100-body"><b>1.0.0</b><span>Первый публичный выпуск</span><time>13 сентября 2026</time></button>
+<div class="accordion-panel" role="region" aria-labelledby="v100" id="v100-body" inert><div>
+<ul><li>Огибающие армирования плит по четырем направлениям из DXF R12 и R2007. Распознавание типа по имени файла и ручное назначение.</li>
+<li>Сопоставление КЭ по координатам и выбор максимального армирования. Обработка на исходной или условной сетке.</li>
+<li>Полилинии, штриховки и 3DFACE в DXF. Дополнительный экспорт PNG со шкалой.</li>
+<li>Общая или раздельные шкалы, пользовательские ступени и импорт .shk.</li>
+<li>Предварительные проверки, конфигурации, журнал, остановка обработки и тестовые файлы.</li>
+<li>Светлая и темная темы, встроенная справка и ручная проверка обновлений.</li></ul>
+<div class="links"><a href="https://github.com/Water-FAQ/OgibArm/releases/tag/v1.0.0" target="_blank" rel="noopener">Выпуск 1.0.0 на GitHub</a></div></div></div></div>
+</section>
+<section id="terms" data-title="Условия использования">
+<p>Программу OgibArm разработал WaterFAQ. Программу можно бесплатно использовать в личной, учебной, профессиональной и коммерческой работе.</p>
+<p>Разрешается бесплатно копировать и распространять оригинальную неизмененную версию с сохранением названия, сведений о разработчике и условий использования. Запрещены продажа программы, взимание платы за ее распространение, удаление или изменение сведений об авторстве и публикация измененных версий под названием OgibArm без согласования с разработчиком.</p>
+<p>OgibArm предоставляется без гарантий. Программа обрабатывает результаты ЛИРА-САПР. Расчет конструкции и проверка соответствия нормам остаются за инженером. Перед применением проверьте исходные данные, настройки, шкалы и полученные чертежи. Разработчик не несет ответственности за принятые решения и прямой или косвенный ущерб, связанный с использованием программы.</p>
+<p>Обработка DXF выполняется локально. Для проверки версии и загрузки обновлений требуется интернет.</p>
+</section>
+</article></dialog><dialog id="viewer"><form method="dialog"><button aria-label="Закрыть снимок"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button></form><img id="zoomshot" alt=""></dialog><script src="main.js"></script><script src="actual.js"></script></body></html>

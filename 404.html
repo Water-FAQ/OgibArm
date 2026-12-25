@@ -1,20 +1,60 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="Страница OgibArm не найдена.">
-  <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#181b20" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/png" href="assets/images/icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
-  <title>Страница не найдена — OgibArm</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Страница не найдена · OgibArm</title>
+
+<script>
+const home=location.hostname==='water-faq.github.io'?'/OgibArm/':'/';
+const base=document.createElement('base');base.href=home;document.head.appendChild(base);
+</script>
+<script src="theme.js"></script>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Inter;src:url(Inter_400Regular.woff)}@font-face{font-family:Inter;src:url(Inter_700Bold.woff);font-weight:700}
+:root{--paper:#11151c;--ink:#f3f6fa;--muted:#a9b5c6;--line:#303845;--mesh:#aab9ce;--edge:#34415a;--blue:#1789ff;--accent:#55c9ff;color-scheme:dark}
+:root[data-theme=light]{--paper:#f7fafc;--ink:#122134;--muted:#4c6073;--line:#d2dce7;--mesh:#cbd7e6;--edge:#8496ab;--blue:#0079ed;--accent:#21bcf4;color-scheme:light}
+body{margin:auto;max-width:1860px;width:91%;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:1rem/1.48 Inter,Arial,sans-serif;letter-spacing:-.02em}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,3vh,32px) 0;border-bottom:1px solid var(--line)}
+img{width:clamp(126px,11.8vw,188px);display:block;height:auto}
+[data-theme=dark] .light,[data-theme=light] .dark{display:none}
+a{text-decoration:none;color:var(--muted)}a:hover{color:var(--blue)}
+main{flex:1;text-align:center;display:grid;justify-items:center;align-content:center;padding:36px 0}
+h1{font-size:clamp(1.38rem,2.1vw,2rem);letter-spacing:-.04em;margin:28px 0 6px}
+p{color:var(--muted);font-size:.96rem;max-width:40ch;margin:0 0 24px;text-wrap:balance}
+.back{display:inline-flex;align-items:center;gap:10px;color:white;background:#006aeb;border-radius:7px;padding:12px 19px;font-weight:bold;font-size:.94rem}
+.back:hover{background:#005bbb;color:white}
+.drawing{width:min(78vw,410px,58vh);height:auto}
+footer{border-top:1px solid var(--line);border-bottom:0;font-size:.9rem;gap:24px;justify-content:flex-start}
+</style>
 </head>
 <body>
-  <header class="site-header"><div class="wrap top"><a class="logo" href="index.html" aria-label="OgibArm — главная"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/logo-dark.png"><img src="assets/images/logo-light.png" alt="OgibArm" width="2048" height="507"></picture></a><button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation"><svg class="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><nav id="site-navigation" class="nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="index.html#features">Возможности</a><a href="index.html#start">Начало работы</a><a href="faq.html">FAQ</a><a href="changelog.html">Версии</a><a href="terms.html">Условия</a></nav></div></header>
-  <main class="wrap not-found"><div class="not-found-inner"><div class="not-found-code">404</div><h1>Страница не найдена</h1><p>Возможно, адрес изменился или ссылка была введена с ошибкой.</p><a class="button" href="index.html">Вернуться на главную</a></div></main>
-  <footer class="wrap"><span>© 2026 WaterFAQ · OgibArm распространяется бесплатно</span><nav><a href="index.html">Главная</a><a href="faq.html">FAQ</a><a href="changelog.html">Версии</a><a href="terms.html">Условия</a><a href="mailto:waterfaq@ya.ru">waterfaq@ya.ru</a><a href="https://github.com/Water-FAQ/OgibArm">GitHub</a></nav></footer>
-  <button class="back-to-top" type="button" aria-label="Наверх" title="Наверх" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v16"/></svg></button>
-  <script src="assets/js/site.js?v=3"></script>
-</body>
-</html>
+<header><a href="./" aria-label="OgibArm, главная"><img class="dark" src="logo-dark.webp" alt="OgibArm"><img class="light" src="logo-light.webp" alt="OgibArm"></a><a href="./#help">Помощь</a></header>
+<main>
+
+<svg class="drawing" viewBox="0 0 370 160" role="img" aria-label="Ошибка 404">
+<defs>
+<pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" fill="none" stroke="var(--edge)" stroke-width="1.25"/></pattern>
+<path id="four" d="M10 10h30v70h30V40h30v40h10v30h-10v40H70v-40H10Z"/>
+<path id="zero" fill-rule="evenodd" d="M130 10h110v140H130ZM160 40v80h50V40Z"/>
+<g id="digits"><use href="#four"/><use href="#zero"/><use href="#four" x="250"/></g>
+</defs>
+<use href="#digits" fill="var(--mesh)"/>
+<path fill="var(--blue)" d="M10 60h10v10h20v10h20v20H40v10H10ZM130 10h40v10h-10v20h-10v10h-20ZM200 120h10v-10h20V90h10v60h-40ZM310 80h10V70h30v10h10v30h-10v10h-30v-10h-10Z"/>
+<path fill="var(--accent)" d="M20 80h20v20H20ZM140 20h10v20h-10ZM210 130h10v-10h20v20h-30ZM320 80h30v30h-30Z"/>
+<path fill="#ff9200" d="M330 90h10v10h-10Z"/>
+<use href="#digits" fill="url(#cells)" stroke="var(--edge)" stroke-width=".55"/>
+<circle cx="335" cy="95" r="10" fill="none" stroke="#102134" stroke-width="4"/><circle cx="335" cy="95" r="10" fill="none" stroke="white" stroke-width="2"/>
+</svg>
+<h1>Страница не найдена</h1>
+<p>Возможно, адрес изменился или в ссылке есть опечатка.</p>
+<a class="back" href="./"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M16 10H3m6-6-6 6 6 6"/></svg>На главную</a>
+</main>
+<footer><a href="./#slabs">Плиты</a><a href="./#walls">Стены</a><a href="./#interface">Интерфейс</a></footer>
+<script>
+const localUrl=location.href.split('#')[0];
+for(const ref of document.querySelectorAll('use'))ref.setAttribute('href',localUrl+ref.getAttribute('href'));
+document.querySelector('use[fill^="url"]').setAttribute('fill','url("'+localUrl+'#cells")');
+</script></body></html>
