@@ -2,11 +2,14 @@ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],roo
 function tint(){
  const dark=root.dataset.theme==='dark';
  $$('.brand').forEach(el=>el.src=dark?'logo-dark.webp':'logo-light.webp');
- $('#theme use').setAttribute('href',dark?'#sun':'#moon');
+ $('#theme use').setAttribute('href',(document.querySelector('base')?location.href.split('#')[0]:'')+(dark?'#sun':'#moon'));
  theme.title=dark?'Светлая тема':'Темная тема';theme.ariaLabel=theme.title;
  window.redraw?.()
 }
 theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ogibarm.theme',root.dataset.theme)}catch{}tint()};tint();
+if(detail) initDialogs();
+
+function initDialogs(){
 function showPage(id){
  const p=document.getElementById(id);if(!p)return;
  $$('#pages>section').forEach(a=>a.hidden=a!==p);
@@ -69,3 +72,4 @@ function openLegacyPage(){
 }
 openLegacyPage();
 window.addEventListener('hashchange',openLegacyPage);
+}
