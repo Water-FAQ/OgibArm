@@ -1,22 +1,16 @@
 {
-  "version": "1.1.0",
-  "build": 2,
-  "url": "https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.0/OgibArm_1.1.0.zip",
-  "download_url": "https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.0/OgibArm_1.1.0.zip",
-  "release_url": "https://github.com/Water-FAQ/OgibArm/releases/tag/v1.1.0",
-  "file_name": "OgibArm_1.1.0.zip",
-  "sha256": "739cc40194006ad575549b1923e705d897c7e5004e661f6211aa7595688f49b7",
-  "size": 101311406,
-  "published_at": "2026-12-25",
+  "version": "1.1.1",
+  "build": 1,
+  "url": "https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.1/OgibArm_1.1.1.zip",
+  "download_url": "https://github.com/Water-FAQ/OgibArm/releases/download/v1.1.1/OgibArm_1.1.1.zip",
+  "release_url": "https://github.com/Water-FAQ/OgibArm/releases/tag/v1.1.1",
+  "file_name": "OgibArm_1.1.1.zip",
+  "sha256": "059e0052dc7d7aa44c2bd3c1ec562aa17a7b1dcd63abaf3a678ac82b95e8645b",
+  "size": 101313093,
+  "published_at": "2026-12-26",
   "notes": [
-    "Добавлена обработка армирования стен.",
-    "Реализован учет огнестойкости для плит и стен.",
-    "Расширены возможности настройки и редактирования шкал армирования.",
-    "Добавлены новые возможности работы с конфигурациями и заданиями.",
-    "Улучшены алгоритмы обработки и проверки исходных DXF.",
-    "Переработан интерфейс программы.",
-    "Актуализирована и расширена встроенная справка, добавлены пошаговые инструкции и наглядные примеры.",
-    "Обновлены встроенные тестовые примеры.",
-    "Исправлены ошибки и повышена стабильность работы программы."
+    "В справке объединены инструкции по быстрому старту, огнестойкости, ходу и результатам обработки.",
+    "В разделе «Конфигурации и задания» можно узнать, как заменить пропавший DXF.",
+    "Выровнено выделение пунктов оглавления, когда полоса прокрутки скрыта."
   ]
 }
