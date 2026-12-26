@@ -2,7 +2,7 @@
  const canvas=$('#drawing'),ctx=canvas.getContext('2d'),cursor=$('#cursor'),files=$('#fileviews');
  const labels={VY:'Верх Y',VX:'Верх X',NX:'Низ X',NY:'Низ Y','Верт':'Вертикальное','Гор':'Горизонтальное'};
  const full={VY:'Верхнее по Y',VX:'Верхнее по X',NX:'Нижнее по X',NY:'Нижнее по Y','Верт':'Вертикальное','Гор':'Горизонтальное'};
- const all=await fetch('examples.json').then(x=>{if(!x.ok)throw Error();return x.json()});
+ let all, loadError=false;
  let ui=false,shotKey="slabs",wall,group,example,dir,which,selected,geom=[],sorted=[],scale=1,dx=0,dy=0,angle=0,W,H,ratio,baseX,baseY,init;
  const els=$('#dirs'),fit=$('#fit');
  const number=n=>n.toLocaleString('ru-RU');
@@ -13,7 +13,7 @@
  function screen(key){
   shotKey=key;const [label,title,info,...notes]=screens[key];
   for(const b of els.children)b.setAttribute('aria-pressed',b.dataset.key===key);
-  $('#eyebrow').textContent='OgibArm 1.1.1';$('#direction').textContent=title;$('#hint').textContent=info;
+  $('#eyebrow').textContent='Снимок из OgibArm 1.1.1';$('#direction').textContent=title;$('#hint').textContent=info;
   $('#shot').alt=title+' в OgibArm';$('#shot').src=key+'-'+root.dataset.theme+'.png';
   $('#guide').innerHTML=notes.map(([title,note])=>'<h3>'+title+'</h3><p>'+note+'</p>').join('');
  }
@@ -24,12 +24,23 @@
   for(const sel of ['#screen','#showScreen','#guide'])$(sel).hidden=!ui;
   for(const sel of ['#drawing','.strip','#fileviews','#details'])$(sel).hidden=ui;
   $('#cursor').hidden=true;els.replaceChildren();
+  $('#status').hidden=ui||Boolean(all);
   if(ui){
    for(const sel of ['#slab','#wall'])$(sel).setAttribute('aria-pressed',false);
    for(const key in screens){const b=document.createElement('button');b.textContent=screens[key][0];b.dataset.key=key;b.onclick=()=>screen(key);els.append(b)}
    screen(shotKey);return
   }
-  wall=location.hash==='#walls';group=all[+wall];selected=wall?1358:5288;angle=0;
+  wall=location.hash==='#walls';
+  $('#slab').setAttribute('aria-pressed',!wall);$('#wall').setAttribute('aria-pressed',wall);
+  if(!all){
+   $('#status').textContent=loadError?'Чертеж не загрузился. Обновите страницу, чтобы повторить.':'Загружаю чертеж…';
+   for(const sel of ['#drawing','.strip','#fileviews','#details'])$(sel).hidden=true;
+   $('#direction').textContent=wall?'Стены':'Плиты';
+   $('#hint').textContent='';
+   $('#eyebrow').textContent='';
+   return
+  }
+  group=all[+wall];selected=wall?1358:5288;angle=0;
   $('#slab').setAttribute('aria-pressed',!wall);$('#wall').setAttribute('aria-pressed',wall);
   $('#rotate').hidden=!wall;
   $('#eyebrow').textContent='Пример из OgibArm  ·  '+'R12';
@@ -81,7 +92,7 @@
   })
  }
  function layout(){
-  if(ui)return;
+  if(ui||!group)return;
   ratio=Math.min(window.devicePixelRatio||1,2.5);W=canvas.clientWidth;H=canvas.clientHeight;
   if(!W||!H)return;
   canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
@@ -112,7 +123,7 @@
   paint()
  }
  function paint(){
-  if(ui)return;
+  if(ui||!group)return;
   const s=scale*init,ox=W/2+dx-baseX*s,oy=H/2+dy-baseY*s;
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);
   
@@ -130,7 +141,10 @@
   cursor.style.left=x+'px';cursor.style.top=y+'px';
   fit.textContent=Math.round(scale*100)+'%';$('#minus').disabled=scale<=1;$('#plus').disabled=scale>=10
  }
- function select(id){selected=id;rows();redraw()}
+ function select(id){
+  selected=id;rows();redraw();
+  $('#selection').textContent='Элемент '+(id+1)+'. '+Array.from(files.children,b=>b.textContent).join('. ');
+ }
  function at(x,y){
   const u=(x-W/2-dx)/(scale*init)+baseX,v=(y-H/2-dy)/(scale*init)+baseY;
   let closest=-1,distance=(9/(scale*init))**2;
@@ -179,5 +193,13 @@
  $('#ui').onclick=()=>location.hash='interface';
  $('#slab').onclick=()=>location.hash='slabs';$('#wall').onclick=()=>location.hash='walls';
  window.addEventListener('hashchange',pickMode);
- $('#status').hidden=true;pickMode();new ResizeObserver(layout).observe(canvas);
+ pickMode();new ResizeObserver(layout).observe(canvas);
+ try{
+  const response=await fetch('examples.json');
+  if(!response.ok)throw Error(response.status);
+  const result=await response.json();
+  if(!Array.isArray(result)||result.length!==2||result.some(g=>!g.pts||!g.polys||!g.examples))throw Error('examples');
+  all=result;
+ }catch(error){loadError=true}
+ if(!ui)pickMode();
 })().catch(err=>{$('#status').hidden=false;$('#status').textContent='Не удалось открыть пример. Обновите страницу.';console.error(err)})

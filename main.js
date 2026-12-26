@@ -62,7 +62,7 @@ const selectQuestion=setupAccordion('#help');
 // Keep previously shared help and release URLs usable on a single-page site.
 function openLegacyPage(){
  const part=location.hash.slice(1);
- const match=/^version-(1-0-[01]|1-1-[01])$/.exec(part);
+ const match=/^version-(1-0-[01]|1-1-[012])$/.exec(part);
  const page=match?'release':({help:'help',versions:'release',conditions:'terms',start:'help',feedback:'help',privacy:'terms'})[part];
  if(typeof page!=='string')return;
  if(match)selectRelease(document.getElementById('v'+match[1].replaceAll('-','')));

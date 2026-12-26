@@ -25,7 +25,7 @@ const base=document.createElement('base');base.href=home;document.head.appendChi
 <header>
 <div class="identity"><a href="./" aria-label="OgibArm, главная"><img src="logo-dark.webp" alt="OgibArm" class="brand" width="2048" height="507"></a><h1>Огибающие армирования плит и стен по результатам ЛИРА-САПР</h1></div>
 <nav><a href="./#help">Помощь</a><a href="./#versions">Версии</a><button id="theme" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><use href="#sun"/></svg></button></nav>
-<a id="download" aria-describedby="package" class="download" href="https://github.com/Water-FAQ/OgibArm/releases/latest/download/OgibArm.zip"><svg viewBox="0 0 24 24"><use href="#win"/></svg>Скачать OgibArm 1.1.1</a><span id="package">Windows 10 / 11 x64 <span>ZIP · 96,6 МБ</span></span>
+<a id="download" aria-describedby="package" class="download" href="https://github.com/Water-FAQ/OgibArm/releases/latest/download/OgibArm.zip"><svg viewBox="0 0 24 24"><use href="#win"/></svg>Скачать OgibArm 1.1.2</a><span id="package">Windows 10 / 11 x64 <span>ZIP · 96,6 МБ</span></span>
 </header>
 <main>
 
@@ -54,5 +54,5 @@ const localUrl=location.href.split('#')[0];
 for(const ref of document.querySelectorAll('use'))ref.setAttribute('href',localUrl+ref.getAttribute('href'));
 document.querySelector('use[fill^="url"]').setAttribute('fill','url("'+localUrl+'#cells")');
 </script>
-<script src="main.js?v=404-2"></script>
+<script src="main.js?v=112"></script>
 </body></html>
